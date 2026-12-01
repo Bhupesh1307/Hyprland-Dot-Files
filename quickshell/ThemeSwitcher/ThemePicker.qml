@@ -13,8 +13,9 @@ import Qt.labs.folderlistmodel
 Scope {
     id: root
 
-    property string themeDir: Quickshell.env("HOME") + "/.config/quickshell/themes"
-    property string applyScript: Quickshell.env("HOME") + "/.config/quickshell/scripts/apply-theme.sh"
+    property string themeDir: Quickshell.env("HOME") + "/.config/quickshell/ThemeSwitcher/themes"
+    property string applyScript: Quickshell.env("HOME") + "/.config/quickshell/ThemeSwitcher/scripts/apply-theme.sh"
+    // open state lives in the shared Pickers singleton, so only one picker is open at a time
     readonly property bool open: Pickers.active === "theme"
 
     IpcHandler {
@@ -139,6 +140,8 @@ Scope {
                             id: view
                             path: card.filePath
                             blockLoading: true
+                            watchChanges: true
+                            onFileChanged: reload()
                         }
                         readonly property var pal: parse(view.text())
 

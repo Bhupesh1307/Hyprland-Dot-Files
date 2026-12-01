@@ -11,8 +11,8 @@ Scope {
     id: root
 
     property string wallDir: Quickshell.env("HOME") + "/Pictures/Wallpapers"
-    property bool useMatugen: false
-    property string transition: "grow"
+    property bool useMatugen: true
+    property string transition: "fade"
     readonly property bool open: Pickers.active === "wallpaper"
 
     IpcHandler {
@@ -28,9 +28,30 @@ Scope {
         id: saver
     }
 
+    property bool matugenAutoApply: false
+    property string matugenMode: "dark"
+    readonly property string themesDir: Quickshell.env("HOME") + "/.config/quickshell/ThemeSwitcher/themes"
+    readonly property string matugenScript: Quickshell.env("HOME") + "/.config/quickshell/ThemeSwitcher/scripts/matugen-generate.sh"
+
+    Process {
+        id: matugenProcess
+        onExited: (code, status) => {
+            if (code !== 0)
+                console.log("matugen-generate failed, exit code:", code)
+            else if (root.matugenAutoApply)
+                Theme.load(root.themesDir + "/matugen-" + root.matugenMode + ".json")
+        }
+    }
+
     function apply(path): void {
             awwwProcess.command = ["awww", "img", path, "--transition-type", root.transition]
             awwwProcess.running = true
+            if (root.useMatugen) {
+                matugenProcess.command = root.matugenAutoApply
+                    ? ["bash", root.matugenScript, "--apply", root.matugenMode, path]
+                    : ["bash", root.matugenScript, path]
+                matugenProcess.running = true
+            }
             Pickers.toggle("wallpaper")
         }
     
@@ -54,12 +75,7 @@ Scope {
 
             MouseArea {
                 anchors.fill: parent
-                onClicked: {
-                    if (imgContainer.PathView.isCurrentItem)
-                        root.apply(imgContainer.filePath)
-                    else
-                        imgContainer.PathView.view.currentIndex = imgContainer.index
-                }
+                onClicked: Pickers.close()
             }
 
             FolderListModel {
@@ -87,7 +103,14 @@ Scope {
 
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: {}
+                    onClicked: {
+                        if (imgContainer.PathView.isCurrentItem) {
+                            root.apply(imgContainer.filePath)
+                        }
+                        else {
+                            imgContainer.PathView.view.currentIndex = imgContainer.index
+                        }
+                    }
                 }
 
                 PathView {

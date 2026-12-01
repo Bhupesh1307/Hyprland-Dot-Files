@@ -1,0 +1,14 @@
+{
+  "name": "Matugen Light",
+  "bg": "#f7f9ff",
+  "surface": "#dee3eb",
+  "border": "#72787e",
+  "text": "#181c20",
+  "subtext": "#42474e",
+  "primary": "#2b638b",
+  "secondary": "#50606f",
+  "red": "#ba1a1a",
+  "green": "#a6e3a1",
+  "yellow": "#f9e2af",
+  "blue": "#89b4fa"
+}

@@ -23,6 +23,16 @@ Singleton {
     property color yellow: "#f9e2af"
     property color blue: "#89b4fa"
 
+    // dark or light, judged from how bright the theme's bg is (no extra key needed in the JSON)
+    readonly property bool dark: bg.hslLightness < 0.5
+
+    // Bar colors: one neutral color for every dark theme, one for every light theme.
+    // Not accent based. Tune these two values to taste.
+    readonly property color barDarkBg: "#000000"
+    readonly property color barLightBg: '#4dbdeaf8'
+    readonly property color barBg: dark ? barDarkBg : barLightBg
+    // for text on the bar just use Theme.text: dark themes have light text, light themes dark text
+
     // the picker saves the chosen theme's path here, we restore it at startup
     readonly property string statePath: Quickshell.env("HOME") + "/.cache/quickshell-theme"
 
@@ -58,8 +68,6 @@ Singleton {
     // reads the currently selected theme file
     FileView {
         id: themeFile
-        watchChanges: true
-        onFileChanged: reload()
         onLoaded: theme.parse(text())
     }
 
@@ -68,6 +76,9 @@ Singleton {
         id: stateFile
         path: theme.statePath
         printErrors: false
+        // any script can switch the theme live by writing a theme path into this file
+        watchChanges: true
+        onFileChanged: reload()
         onLoaded: {
             const p = text().trim()
             if (p) theme.load(p)

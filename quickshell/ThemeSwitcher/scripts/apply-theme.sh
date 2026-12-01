@@ -103,12 +103,38 @@ cat > "$CFG/gtk-4.0/gtk.css" <<EOF
 EOF
 cp "$CFG/gtk-4.0/gtk.css" "$CFG/gtk-3.0/gtk.css"
 
-# Tell apps whether the theme is dark. All six bundled themes are dark.
-# (Add a light theme later? compute this from the luminance of $bg instead.)
-if command -v gsettings >/dev/null; then
-    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' || true
-    gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'  || true
+# Dark or light? Judged from how bright the theme's bg is (same idea Theme.qml uses),
+# so matugen wallpaper themes and any light palette you add later work automatically.
+r=$((16#${bg:1:2})); g=$((16#${bg:3:2})); b=$((16#${bg:5:2}))
+if [ $(( (299 * r + 587 * g + 114 * b) / 1000 )) -lt 128 ]; then
+    scheme='prefer-dark'; gtk='adw-gtk3-dark'
+else
+    scheme='prefer-light'; gtk='adw-gtk3'
 fi
+if command -v gsettings >/dev/null; then
+    gsettings set org.gnome.desktop.interface color-scheme "$scheme" || true
+    gsettings set org.gnome.desktop.interface gtk-theme "$gtk" || true
+fi
+
+# ------------------------------------------------------------ wlogout
+# wlogout styles itself with GTK CSS from ~/.config/wlogout/style.css and reads it every time
+# it starts, so no reload is needed. This writes the palette as GTK named colors.
+# One-time: put   @import url("colors.css");   at the top of ~/.config/wlogout/style.css
+# then use the colors there:  @bg  @surface  @border  @text  @subtext  @primary  @secondary ...
+mkdir -p "$CFG/wlogout"
+cat > "$CFG/wlogout/colors.css" <<EOF
+@define-color bg $bg;
+@define-color surface $surface;
+@define-color border $border;
+@define-color text $text;
+@define-color subtext $subtext;
+@define-color primary $primary;
+@define-color secondary $secondary;
+@define-color red $red;
+@define-color green $green;
+@define-color yellow $yellow;
+@define-color blue $blue;
+EOF
 
 # ------------------------------------------------------------ Hyprland
 # Hyprland >= 0.55 uses a Lua config. This writes ~/.config/hypr/colors.lua.

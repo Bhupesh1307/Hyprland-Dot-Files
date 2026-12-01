@@ -1,4 +1,5 @@
 import QtQuick
+import "../ThemeSwitcher"
 
 Rectangle {
         id: pill
@@ -6,5 +7,5 @@ Rectangle {
         height: 35
 
         radius: height / 2
-        color: "#000000"
+        color: Theme.barBg
     }

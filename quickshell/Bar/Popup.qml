@@ -1,6 +1,7 @@
 import Quickshell
 import Quickshell.Hyprland
 import QtQuick
+import "../ThemeSwitcher"
 
 PopupWindow {
     id: root
@@ -52,7 +53,13 @@ PopupWindow {
             Rectangle {
                 anchors.fill: parent
                 radius: 25
-                color: "#9a000000"
+                color: {
+                    if (Theme.barBg === Theme.barLightBg) {
+                        return "#33ffffff"
+                    } else {
+                        return "#9a000000"
+                    }
+                }
             }
         }
     }

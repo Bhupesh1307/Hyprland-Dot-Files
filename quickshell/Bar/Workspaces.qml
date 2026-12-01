@@ -1,6 +1,7 @@
 import Quickshell
 import Quickshell.Hyprland
 import QtQuick
+import "../ThemeSwitcher"
 
 Pill {
     id: workspacesPill
@@ -45,9 +46,17 @@ Pill {
                 height: modelData === Hyprland.focusedWorkspace ? 8 : 12
                 radius: height / 2
 
-                color: modelData === Hyprland.focusedWorkspace
-                    ? "#ffffff"
-                    : "#444444"
+                color: {
+                    if (Theme.barBg === Theme.barLightBg) {
+                        modelData === Hyprland.focusedWorkspace
+                        ? "#ffffff"
+                        : "#d5d5d5"
+                    } else {
+                        modelData === Hyprland.focusedWorkspace
+                        ? "#ffffff"
+                        : "#444444"
+                    }
+                }
 
                 MouseArea {
                     anchors.fill: parent

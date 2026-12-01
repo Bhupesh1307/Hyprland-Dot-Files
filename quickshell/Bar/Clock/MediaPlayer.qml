@@ -1,7 +1,7 @@
-import Quickshell
 import Quickshell.Widgets
 import Quickshell.Services.Mpris
 import QtQuick
+import "../../ThemeSwitcher"
 
 // Main Container
 Rectangle {
@@ -34,9 +34,21 @@ Rectangle {
         }
     }
 
-    color: '#0f0f0f'
+    color: {
+        if (Theme.barBg === Theme.barLightBg) {
+            return "#f7f5ff"
+        } else {
+            return "#0f0f0f"
+        }
+    }
     border.width: 1
-    border.color: '#2d2d2d'
+    border.color: {
+        if (Theme.barBg === Theme.barLightBg) {
+            return "#f0f8ff"
+        } else {
+            return "#2d2d2d"
+        }
+    }
     
     radius: 25
 
@@ -77,7 +89,13 @@ Rectangle {
             width: 200
             height: 200
             radius: 15
-            color: "#333333"
+            color: {
+                if (Theme.barBg === Theme.barLightBg) {
+                    return "#c9c9c9"
+                } else {
+                    return "#333333"
+                }
+            }
 
             Image {
                 id: trackArtwork
@@ -100,7 +118,13 @@ Rectangle {
 
                 text: "music_note"
 
-                color: "#ffffff"
+                color: {
+                    if (Theme.barBg === Theme.barLightBg) {
+                        return "#3c3c3c"
+                    } else {
+                        return "#ffffff"
+                    }
+                }
 
                 font {
                     family: "Material Symbols Rounded"
@@ -130,7 +154,13 @@ Rectangle {
                     ? media.player.trackTitle || "Unknown Title"
                     : "Nothing Playing"
 
-                color: "#ffffff"
+                color: {
+                    if (Theme.barBg === Theme.barLightBg) {
+                        return "#000000"
+                    } else {
+                        return "#ffffff"
+                    }
+                }
 
                 horizontalAlignment: Text.AlignHCenter
 
@@ -155,7 +185,13 @@ Rectangle {
                     ? media.player.trackArtist || "Unknown Artist"
                     : ""
 
-                color: "#bbbbbb"
+                color: {
+                    if (Theme.barBg === Theme.barLightBg) {
+                        return "#2d2d2d"
+                    } else {
+                        return "#bbbbbb"
+                    }
+                }
 
                 horizontalAlignment: Text.AlignHCenter
 
@@ -213,9 +249,15 @@ Rectangle {
                         pixelSize: 50
                     }
                     color: {
-                        media.player
-                        ? "#ffffff"
-                        : "#757575"
+                        if (Theme.barBg === Theme.barLightBg) {
+                            media.player
+                            ? "#000000"
+                            : "#757575"
+                        } else {
+                            media.player
+                            ? "#ffffff"
+                            : "#757575"
+                        }
                     }
 
                     MouseArea {
@@ -237,7 +279,13 @@ Rectangle {
                         family: "Material Symbols Rounded"
                         pixelSize: 50
                     }
-                    color: "#ffffff"
+                    color: {
+                        if (Theme.barBg == Theme.barLightBg) {
+                            return "#000000"
+                        } else {
+                            return "#ffffff"
+                        }
+                    }
 
                     MouseArea {
                         anchors.fill: parent
@@ -259,9 +307,15 @@ Rectangle {
                         pixelSize: 50
                     }
                     color: {
-                        media.player
-                        ? "#ffffff"
-                        : "#757575"
+                        if (Theme.barBg === Theme.barLightBg) {
+                            media.player
+                            ? "#000000"
+                            : "#757575"
+                        } else {
+                            media.player
+                            ? "#ffffff"
+                            : "#757575"
+                        }
                     }
 
                     MouseArea {
@@ -289,7 +343,13 @@ Rectangle {
 
                     text: media.player ? formatTime(media.currentPosition) : ""
 
-                    color: "#ffffff"
+                    color: {
+                        if (Theme.barBg == Theme.barLightBg) {
+                            return "#000000"
+                        } else {
+                            return "#ffffff"
+                        }
+                    }
 
                     font {
                         family: "Poppins"
@@ -319,7 +379,7 @@ Rectangle {
                         height: parent.height
                         radius: height / 2
 
-                        color: "#ffffff"
+                        color: Theme.primary
                     }
 
                     MouseArea {
@@ -351,7 +411,13 @@ Rectangle {
 
                     text: media.player ? formatTime(media.player.length) : ""
 
-                    color: "#ffffff"
+                    color: {
+                        if (Theme.barBg == Theme.barLightBg) {
+                            return "#000000"
+                        } else {
+                            return "#ffffff"
+                        }
+                    }
 
                     font {
                         family: "Poppins"

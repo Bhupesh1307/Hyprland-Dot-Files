@@ -1,5 +1,8 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
+import "../../ThemeSwitcher"
 
 Rectangle {
     id: root
@@ -12,9 +15,21 @@ Rectangle {
     )
     property date selectedDate: today
 
-    color: "#0f0f0f"
+    color: {
+        if (Theme.barBg === Theme.barLightBg) {
+            return "#f7f5ff"
+        } else {
+            return "#0f0f0f"
+        }
+    }
     border.width: 1
-    border.color: "#2d2d2d"
+    border.color: {
+        if (Theme.barBg === Theme.barLightBg) {
+            return "#f0f8ff"
+        } else {
+            return "#2d2d2d"
+        }
+    }
                 
     radius: 25
 
@@ -59,7 +74,13 @@ Rectangle {
 
             Text {
                 text: "‹"
-                color: "#a1a1aa"
+                color: {
+                    if (Theme.barBg === Theme.barLightBg) {
+                        return "#2d2d2d"
+                    } else {
+                        return "#a1a1aa"
+                    }
+                }
                 font.pixelSize: 26
                 width: 28
                 horizontalAlignment: Text.AlignHCenter
@@ -73,7 +94,13 @@ Rectangle {
             Text {
                 anchors.centerIn: parent
                 text: Qt.formatDate(root.displayedMonth, "MMMM yyyy")
-                color: "#fafafa"
+                color: {
+                    if (Theme.barBg === Theme.barLightBg) {
+                        return "#000000"
+                    } else {
+                        return "#fafafa"
+                    }
+                }
 
                 font {
                     pixelSize: 17
@@ -87,7 +114,13 @@ Rectangle {
 
             Text {
                 text: "›"
-                color: "#a1a1aa"
+                color: {
+                    if (Theme.barBg === Theme.barLightBg) {
+                        return "#2d2d2d"
+                    } else {
+                        return "#a1a1aa"
+                    }
+                }
                 font.pixelSize: 26
                 width: 28
                 horizontalAlignment: Text.AlignHCenter
@@ -105,7 +138,7 @@ Rectangle {
 
             Text {
                 text: "Today"
-                color: "#3a6aed"
+                color: Theme.primary
                 font.pixelSize: 12
                 anchors.verticalCenter: parent.verticalCenter
                 anchors.right: parent.right
@@ -138,7 +171,13 @@ Rectangle {
                     required property string modelData
                     width: parent.width / 7
                     text: modelData
-                    color: "#71717a"
+                    color: {
+                        if (Theme.barBg === Theme.barLightBg) {
+                            return "#7a7a7a"
+                        } else {
+                            return "#71717a"
+                        }
+                    }
                     font.pixelSize: 12
                     horizontalAlignment: Text.AlignHCenter
                 }
@@ -171,7 +210,7 @@ Rectangle {
 
                     color: {
                         if (root.sameDay(cellDate, root.selectedDate))
-                            return '#3a6aed'
+                            return Theme.primary
                         if (root.sameDay(cellDate, root.today))
                             return "#3f3f46"
                         return "transparent"
@@ -187,10 +226,16 @@ Rectangle {
                                 return "#ffffff"
                             if (parent.cellDate.getMonth()
                                 !== root.displayedMonth.getMonth())
-                                return "#52525b"
+                                if (Theme.barBg === Theme.barLightBg)
+                                    return "#a0a0a0"
+                                else
+                                    return "#52525b"
                             if (root.sameDay(parent.cellDate, root.today))
                                 return "#c4b5fd"
-                            return "#d4d4d8"
+                            if (Theme.barBg === Theme.barLightBg)
+                                return "#000000"
+                            else
+                                return "#d4d4d8"
                         }
                     }
 
@@ -211,7 +256,12 @@ Rectangle {
 
         Text {
             text: Qt.formatDate(root.selectedDate, "dddd, d MMMM yyyy")
-            color: "#a1a1aa"
+            color: {
+                if (Theme.barBg === Theme.barLightBg)
+                    return "#000000"
+                else
+                    return "#a1a1aa"
+            }
             font.pixelSize: 12
             width: parent.width
             horizontalAlignment: Text.AlignHCenter

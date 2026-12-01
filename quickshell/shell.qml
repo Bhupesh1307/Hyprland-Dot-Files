@@ -1,6 +1,7 @@
 import Quickshell
 import QtQuick
-import "Components"
+import "Bar"
+import "ThemeSwitcher"
 
 ShellRoot {
     Bar {}
